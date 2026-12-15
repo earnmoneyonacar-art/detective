@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Тёмный Архив — Расследование</title>
+    <script src="https://telegram.org"></script>
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card: #1a1d24;
+            --accent: #e53935;
+            --gold: #ffb300;
+            --text: #e0e0e0;
+            --muted: #8e929b;
+        }
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            padding-bottom: 40px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #2a2e38;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+        }
+        .badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 11px;
+            font-weight: bold;
+            padding: 3px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        h1 { font-size: 20px; margin: 8px 0 4px; color: #fff; }
+        .subtitle { font-size: 13px; color: var(--muted); }
+        .tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+        .tab {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid #2a2e38;
+            color: var(--muted);
+            padding: 10px 6px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: center;
+        }
+        .tab.active {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .section { display: none; }
+        .section.active { display: block; }
+        .card {
+            background: var(--card);
+            border: 1px solid #2a2e38;
+            border-radius: 12px;
+            padding: 14px;
+            margin-bottom: 12px;
+        }
+        .card h3 { margin: 0 0 6px; font-size: 16px; color: var(--gold); }
+        .card p { margin: 0; font-size: 14px; line-height: 1.45; }
+        .suspect-btn {
+            width: 100%;
+            background: #232730;
+            border: 1px solid #353a47;
+            color: #fff;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            text-align: left;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .suspect-btn:active { background: #2f3542; }
+        .result-box {
+            display: none;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        .win { background: rgba(46, 125, 50, 0.2); border: 1px solid #4caf50; }
+        .lose { background: rgba(211, 47, 47, 0.2); border: 1px solid #ef5350; }
+        .cta-btn {
+            display: block;
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            text-align: center;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            margin-top: 14px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <span class="badge">Секретный архив • Дело №01</span>
+        <h1>Исчезновение в серверной</h1>
+        <div class="subtitle">Изучите улики и вычислите преступника</div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active" onclick="openTab('story', this)">📁 Сводка</div>
+        <div class="tab" onclick="openTab('suspects', this)">🕵️‍♂️ Допросы</div>
+        <div class="tab" onclick="openTab('clues', this)">🔍 Улики</div>
+        <div class="tab" onclick="openTab('verdict', this)">⚖️ Вердикт</div>
+    </div>
+
+    <div id="story" class="section active">
+        <div class="card">
+            <h3>Обстоятельства дела</h3>
+            <p>В 21:15 из закрытого дата-центра исчез флеш-накопитель с ключами от криптофонда на $2 млн. Вход в комнату фиксируется электронным замком по картам доступа. В здании в этот вечер находились только трое сотрудников.</p>
+        </div>
+        <div class="card">
+            <h3>Задача детектива</h3>
+            <p>Перейдите во вкладки <b>«Допросы»</b> и <b>«Улики»</b>, сопоставьте время и факты, а затем вынесите обвинение во вкладке <b>«Вердикт»</b>.</p>
+        </div>
+    </div>
+
+    <div id="suspects" class="section">
+        <div class="card">
+            <h3>1. Алексей (Сисадмин)</h3>
+            <p>«Я заходил в серверную в 20:40 перезагрузить роутер и вышел в 20:50. После этого пил кофе на кухне на первом этаже. Камеры в коридоре это подтвердят».</p>
+        </div>
+        <div class="card">
+            <h3>2. Марина (Бухгалтер)</h3>
+            <p>«Я зашла в 21:00 забрать распечатки с сетевого принтера у входа. Видела, что мигала красная лампочка на стойке серверов, но к шкафу с ключами даже не подходила. Вышла в 21:05».</p>
+        </div>
+        <div class="card">
+            <h3>3. Игорь (Охранник)</h3>
+            <p>«В 21:10 я делал обход. Дверь была заперта, я приложил мастер-ключ, заглянул внутрь с порога — всё было тихо, и я пошёл дальше по этажу».</p>
+        </div>
+    </div>
+
+    <div id="clues" class="section">
+        <div class="card">
+            <h3>Улика №1: Логи электронного замка</h3>
+            <p>• 20:40 — Вход: Карта №04 (Алексей)<br>
+               • 20:51 — Выход: Карта №04 (Алексей)<br>
+               • 21:00 — Вход: Карта №12 (Марина)<br>
+               • 21:06 — Выход: Карта №12 (Марина)<br>
+               • 21:10 — Вход: Мастер-ключ (Игорь)</p>
+        </div>
+        <div class="card">
+            <h3>Улика №2: Технический паспорт стойки</h3>
+            <p>Красная индикация на серверной стойке загорается <b>только при открытии дверцы сейфа с флешкой</b> и горит ровно 3 минуты после закрытия.</p>
+        </div>
+    </div>
+
+    <div id="verdict" class="section">
+        <p style="font-size: 14px; color: var(--muted); margin-top: 0;">Кто украл накопитель? Выберите подозреваемого:</p>
+        
+        <button class="suspect-btn" onclick="checkAnswer('alex')">
+            <span>👤 Алексей (Сисадмин)</span> <span>➔</span>
+        </button>
+        <button class="suspect-btn" onclick="checkAnswer('marina')">
+            <span>👩 Марина (Бухгалтер)</span> <span>➔</span>
+        </button>
+        <button class="suspect-btn" onclick="checkAnswer('igor')">
+            <span>👮‍♂️ Игорь (Охранник)</span> <span>➔</span>
+        </button>
+
+        <div id="result" class="result-box"></div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        function openTab(tabId, el) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            el.classList.add('active');
+        }
+
+        function checkAnswer(person) {
+            const res = document.getElementById('result');
+            res.style.display = 'block';
+            
+            if (person === 'marina') {
+                res.className = 'result-box win';
+                res.innerHTML = `
+                    <b>✅ ДЕЛО РАСКРЫТО!</b><br><br>
+                    Преступник — <b>Марина</b>. Она утверждала, что в 21:00 увидела мигающую красную лампочку. Но по техническому паспорту индикатор горит только 3 минуты после открытия сейфа. Поскольку Алексей вышел в 20:51, к 21:00 лампа уже давно погасла — значит, сейф открыла сама Марина!
+                    <a href="https://t.me" class="cta-btn">Вернуться в канал «Тёмный Архив»</a>
+                `;
+            } else {
+                res.className = 'result-box lose';
+                res.innerHTML = `
+                    <b>❌ ОШИБКА СЛЕДСТВИЯ</b><br><br>
+                    У этого подозреваемого чистое алиби. Внимательно перечитайте <b>Улику №2</b> про красную лампочку и сопоставьте её со временем в показаниях!
+                `;
+            }
+        }
+    </script>
+</body>
+</html>
