@@ -6,91 +6,137 @@
 <title>Тёмный Архив — Дело №02</title>
 <script src="https://telegram.org"></script>
 <style>
-:root{--bg:#0b0d11;--card:#151820;--border:#272c38;--accent:#e53935;--gold:#ffb300;--cyan:#00bcd4;--green:#4caf50;--text:#e4e6eb;--muted:#8b92a5}
-*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);margin:0;padding:16px 16px 80px}
-.header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}
-.badge{background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:5px 9px;border-radius:6px;text-transform:uppercase}
-.pill{font-size:12px;font-weight:600;color:var(--gold);background:rgba(255,179,0,.14);border:1px solid rgba(255,179,0,.35);padding:5px 10px;border-radius:14px}
-h1{font-size:22px;margin:4px 0;color:#fff}
-.sub{font-size:13px;color:var(--muted);margin-bottom:14px}
-.warn{background:rgba(229,57,53,.16);border:1px solid rgba(229,57,53,.55);border-radius:12px;padding:14px;margin-bottom:14px;font-size:14px;line-height:1.5;color:#ffcdd2}
-.warn b{color:#ff5252}
-.fail{display:none;background:rgba(229,57,53,.24);border:2px solid var(--accent);border-radius:14px;padding:18px;margin-bottom:16px;text-align:center}
-.fail h2{margin:0 0 8px;font-size:18px;color:#ff5252}
-.fail p{margin:0 0 14px;font-size:14px;color:#ffcdd2;line-height:1.45}
-.nav{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-.nbtn{background:var(--card);border:1px solid var(--border);color:var(--text);padding:15px 10px;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;text-align:center;min-height:50px;display:flex;align-items:center;justify-content:center}
-.nbtn.act{background:var(--accent);color:#fff;border-color:var(--accent)}
-.scr{display:none}.scr.act{display:block}
-.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:14px}
-.card h3{margin:0 0 10px;font-size:16px;color:var(--gold);display:flex;justify-content:space-between;align-items:center;gap:8px}
-.card p{margin:0 0 10px;font-size:14.5px;line-height:1.5}.card p:last-child{margin-bottom:0}
-.tag{font-size:12px;padding:4px 8px;border-radius:6px;background:#232834;color:var(--cyan);white-space:nowrap;font-weight:600}
-.tag.lk{color:var(--accent);background:rgba(229,57,53,.15)}
-.lbtn{width:100%;background:var(--card);border:1px solid var(--border);color:#fff;padding:16px;border-radius:12px;margin-bottom:12px;text-align:left;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
-.lbtn .t{font-size:16px;font-weight:700;display:block}.lbtn .m{font-size:13px;color:var(--muted);display:block;margin-top:4px}
-.bbtn{background:#222733;border:1px solid var(--border);color:var(--text);padding:12px 16px;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:14px}
-.qbtn{width:100%;background:#1f2430;border:1px solid #32394a;color:#fff;padding:14px;border-radius:10px;margin-bottom:10px;text-align:left;font-size:14px;cursor:pointer}
-.qbtn.un{border-color:var(--cyan);background:rgba(0,188,212,.1)}
-.qans{background:#101319;border-left:3px solid var(--gold);padding:12px;margin-bottom:14px;font-size:14px;line-height:1.5;display:none}
-input,select,textarea{width:100%;background:#0e1015;border:1px solid #353c4d;color:#fff;padding:14px;border-radius:10px;font-size:15px;margin-bottom:12px}
-textarea{min-height:170px}
-.abtn{width:100%;background:var(--accent);color:#fff;border:none;padding:15px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
-.abtn.gld{background:var(--gold);color:#000}
-.row{display:flex;justify-content:space-between;border-bottom:1px solid #202530;padding:8px 0;font-size:14px}
-.row span:first-child{color:var(--muted)}.row span:last-child{font-weight:600;text-align:right;max-width:60%}
-.alrt{padding:14px;border-radius:10px;font-size:14px;line-height:1.5;margin-top:12px;display:none}
-.alrt.err{background:rgba(229,57,53,.15);border:1px solid var(--accent);color:#ff8a80}
-.alrt.ok{background:rgba(76,175,80,.15);border:1px solid var(--green);color:#a5d6a7}
+:root {
+  --bg: #0b0d11;
+  --card: #151820;
+  --border: #272c38;
+  --accent: #e53935;
+  --gold: #ffb300;
+  --cyan: #00bcd4;
+  --green: #4caf50;
+  --text: #e4e6eb;
+  --muted: #8b92a5;
+}
+* { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+body { background: var(--bg); color: var(--text); margin: 0; padding: 16px 16px 80px; }
+.header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px; }
+.badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 5px 9px; border-radius: 6px; text-transform: uppercase; }
+.pill { font-size: 12px; font-weight: 600; color: var(--gold); background: rgba(255,179,0,.14); border: 1px solid rgba(255,179,0,.35); padding: 5px 10px; border-radius: 14px; }
+h1 { font-size: 22px; margin: 4px 0; color: #fff; }
+.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.warn { background: rgba(229,57,53,.16); border: 1px solid rgba(229,57,53,.55); border-radius: 12px; padding: 14px; margin-bottom: 14px; font-size: 14px; line-height: 1.5; color: #ffcdd2; }
+.warn b { color: #ff5252; }
+.fail { display: none; background: rgba(229,57,53,.24); border: 2px solid var(--accent); border-radius: 14px; padding: 18px; margin-bottom: 16px; text-align: center; }
+.fail h2 { margin: 0 0 8px; font-size: 18px; color: #ff5252; }
+.fail p { margin: 0 0 14px; font-size: 14px; color: #ffcdd2; line-height: 1.45; }
+.nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 16px; }
+.nbtn { background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 15px 10px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; text-align: center; min-height: 50px; display: flex; align-items: center; justify-content: center; }
+.nbtn.act { background: var(--accent); color: #fff; border-color: var(--accent); }
+.scr { display: none; }
+.scr.act { display: block; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+.card h3 { margin: 0 0 10px; font-size: 16px; color: var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.card p { margin: 0 0 10px; font-size: 14.5px; line-height: 1.5; }
+.card p:last-child { margin-bottom: 0; }
+.tag { font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #232834; color: var(--cyan); white-space: nowrap; font-weight: 600; }
+.tag.lk { color: var(--accent); background: rgba(229,57,53,.15); }
+.lbtn { width: 100%; background: var(--card); border: 1px solid var(--border); color: #fff; padding: 16px; border-radius: 12px; margin-bottom: 12px; text-align: left; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.lbtn .t { font-size: 16px; font-weight: 700; display: block; }
+.lbtn .m { font-size: 13px; color: var(--muted); display: block; margin-top: 4px; }
+.bbtn { background: #222733; border: 1px solid var(--border); color: var(--text); padding: 12px 16px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+.qbtn { width: 100%; background: #1f2430; border: 1px solid #32394a; color: #fff; padding: 14px; border-radius: 10px; margin-bottom: 10px; text-align: left; font-size: 14px; cursor: pointer; }
+.qbtn.un { border-color: var(--cyan); background: rgba(0,188,212,.1); }
+.qans { background: #101319; border-left: 3px solid var(--gold); padding: 12px; margin-bottom: 14px; font-size: 14px; line-height: 1.5; display: none; }
+input, select, textarea { width: 100%; background: #0e1015; border: 1px solid #353c4d; color: #fff; padding: 14px; border-radius: 10px; font-size: 15px; margin-bottom: 12px; }
+textarea { min-height: 170px; }
+.abtn { width: 100%; background: var(--accent); color: #fff; border: none; padding: 15px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
+.abtn.gld { background: var(--gold); color: #000; }
+.row { display: flex; justify-content: space-between; border-bottom: 1px solid #202530; padding: 8px 0; font-size: 14px; }
+.row span:first-child { color: var(--muted); }
+.row span:last-child { font-weight: 600; text-align: right; max-width: 60%; }
+.alrt { padding: 14px; border-radius: 10px; font-size: 14px; line-height: 1.5; margin-top: 12px; display: none; }
+.alrt.err { background: rgba(229,57,53,.15); border: 1px solid var(--accent); color: #ff8a80; }
+.alrt.ok { background: rgba(76,175,80,.15); border: 1px solid var(--green); color: #a5d6a7; }
 </style>
 </head>
 <body>
-<div class="header"><span class="badge">Секретный архив • Дело №02</span><span class="pill" id="cnt">Улик изучено: 0/6</span></div>
+
+<div class="header">
+  <span class="badge">Секретный архив • Дело №02</span>
+  <span class="pill" id="cnt">Улик изучено: 0/6</span>
+</div>
 <h1>Тень на 14-м этаже</h1>
 <div class="sub">Полное расследование • Сопоставляйте базы данных, биллинги и алиби</div>
 
 <div id="fail-box" class="fail">
-<h2>🚫 ВЫ ПРОВАЛИЛИ ЭТО ДЕЛО!</h2>
-<p>Вы использовали обе попытки и вынесли неверное обвинение. Настоящий убийца скрылся.<br><br><b>Чтобы попытаться раскрыть дело снова, необходимо пройти расследование заново.</b></p>
-<button class="abtn" onclick="resetGame()">🔄 Начать расследование заново</button>
+  <h2>🚫 ВЫ ПРОВАЛИЛИ ЭТО ДЕЛО!</h2>
+  <p>Вы использовали обе попытки и вынесли неверное обвинение. Настоящий убийца скрылся.<br><br><b>Чтобы попытаться раскрыть дело снова, необходимо пройти расследование заново.</b></p>
+  <button type="button" class="abtn" onclick="resetGame()">🔄 Начать расследование заново</button>
 </div>
 
 <div class="nav" id="mnav">
-<div class="nbtn act" onclick="go('s1',this)">📁 Сводка</div>
-<div class="nbtn" onclick="go('s2',this)">👥 Досье (4)</div>
-<div class="nbtn" onclick="go('s3',this)">🔍 Улики (6)</div>
-<div class="nbtn" onclick="go('s4',this)">💻 Терминал</div>
-<div class="nbtn" onclick="go('s5',this)">📝 Блокнот</div>
-<div class="nbtn" onclick="go('s6',this)">⚖️ Вердикт</div>
+  <button type="button" class="nbtn act" onclick="go('s1', this)">📁 Сводка</button>
+  <button type="button" class="nbtn" onclick="go('s2', this)">👥 Досье (4)</button>
+  <button type="button" class="nbtn" onclick="go('s3', this)">🔍 Улики (6)</button>
+  <button type="button" class="nbtn" onclick="go('s4', this)">💻 Терминал</button>
+  <button type="button" class="nbtn" onclick="go('s5', this)">📝 Блокнот</button>
+  <button type="button" class="nbtn" onclick="go('s6', this)">⚖️ Вердикт</button>
 </div>
 
 <div id="s1" class="scr act">
-<div class="warn">⚠️ <b>ВАЖНОЕ ПРАВИЛО:</b> У вас есть <b>только 2 попытки</b>, чтобы найти преступника и доказать его вину. Если ошибётесь дважды — дело будет провалено и придётся пройти всё расследование заново!</div>
-<div class="card"><h3>Обстоятельства смерти</h3><p><b>Жертва:</b> Виктор Громов, 42 года (основатель фонда «Атлант»).</p><p><b>Место:</b> Пентхаус на 14-м этаже (ЖК «Олимп», ул. Лесная, 14).</p><p><b>Время смерти:</b> По данным фитнес-браслета жертвы, пульс остановился ровно в <b>23:12</b>.</p></div>
-<div class="card"><h3>Заключение судмедэксперта</h3><p>В крови обнаружена высокая концентрация <b>пропранолола</b> (лекарство от аритмии, которое принимал Громов) вместе с блокатором <b>«Корвитол-Х»</b>. Остановка сердца наступила через 15–20 минут после приёма.</p><p>На столе стоял недопитый бокал виски, но экспертиза показала: <b>виски в бокале чистый</b>.</p></div>
-<div class="card"><h3>Ход следствия</h3><p>1. Изучите адреса, долги и биллинги 4 фигурантов во вкладке <b>«Досье»</b>.</p><p>2. Осмотрите <b>«Улики»</b> — там спрятаны коды для <b>«Терминала»</b>.</p><p>3. Находки откроют <b>новые вопросы</b> на допросах.</p></div>
+  <div class="warn">⚠️ <b>ВАЖНОЕ ПРАВИЛО:</b> У вас есть <b>только 2 попытки</b>, чтобы найти преступника и доказать его вину. Если ошибётесь дважды — дело будет провалено и придётся пройти всё расследование заново!</div>
+  <div class="card">
+    <h3>Обстоятельства смерти</h3>
+    <p><b>Жертва:</b> Виктор Громов, 42 года (основатель фонда «Атлант»).</p>
+    <p><b>Место:</b> Пентхаус на 14-м этаже (ЖК «Олимп», ул. Лесная, 14).</p>
+    <p><b>Время смерти:</b> По данным фитнес-браслета жертвы, пульс остановился ровно в <b>23:12</b>.</p>
+  </div>
+  <div class="card">
+    <h3>Заключение судмедэксперта</h3>
+    <p>В крови обнаружена высокая концентрация <b>пропранолола</b> (лекарство от аритмии, которое принимал Громов) вместе с блокатором <b>«Корвитол-Х»</b>. Остановка сердца наступила через 15–20 минут после приёма.</p>
+    <p>На столе стоял недопитый бокал виски, но экспертиза показала: <b>виски в бокале чистый</b>.</p>
+  </div>
+  <div class="card">
+    <h3>Ход следствия</h3>
+    <p>1. Изучите адреса, долги и биллинги 4 фигурантов во вкладке <b>«Досье»</b>.</p>
+    <p>2. Осмотрите <b>«Улики»</b> — там спрятаны коды для <b>«Терминала»</b>.</p>
+    <p>3. Находки откроют <b>новые вопросы</b> на допросах.</p>
+  </div>
 </div>
 
 <div id="s2" class="scr">
-<button class="lbtn" onclick="openSus('elena')"><div><span class="t">1. Елена Громова (36 лет)</span><span class="m">Супруга жертвы • Наследница</span></div><span>➔</span></button>
-<button class="lbtn" onclick="openSus('artur')"><div><span class="t">2. Артур Белов (44 года)</span><span class="m">Деловой партнёр • Совладелец фонда</span></div><span>➔</span></button>
-<button class="lbtn" onclick="openSus('denis')"><div><span class="t">3. Денис Соколов (39 лет)</span><span class="m">Личный кардиолог • Главврач клиники</span></div><span>➔</span></button>
-<button class="lbtn" onclick="openSus('kira')"><div><span class="t">4. Кира Волкова (27 лет)</span><span class="m">Личный ассистент жертвы</span></div><span>➔</span></button>
+  <button type="button" class="lbtn" onclick="openSus('elena')"><div><span class="t">1. Елена Громова (36 лет)</span><span class="m">Супруга жертвы • Наследница</span></div><span>➔</span></button>
+  <button type="button" class="lbtn" onclick="openSus('artur')"><div><span class="t">2. Артур Белов (44 года)</span><span class="m">Деловой партнёр • Совладелец фонда</span></div><span>➔</span></button>
+  <button type="button" class="lbtn" onclick="openSus('denis')"><div><span class="t">3. Денис Соколов (39 лет)</span><span class="m">Личный кардиолог • Главврач клиники</span></div><span>➔</span></button>
+  <button type="button" class="lbtn" onclick="openSus('kira')"><div><span class="t">4. Кира Волкова (27 лет)</span><span class="m">Личный ассистент жертвы</span></div><span>➔</span></button>
 </div>
 
 <div id="s2d" class="scr">
-<button class="bbtn" onclick="go('s2',document.querySelectorAll('.nbtn')[1])">⬅ Назад к списку досье</button>
-<div id="sus-box"></div>
+  <button type="button" class="bbtn" onclick="go('s2', document.querySelectorAll('.nbtn')[1])">⬅ Назад к списку досье</button>
+  <div id="sus-box"></div>
 </div>
 
 <div id="s3" class="scr">
-<div class="card" onclick="clue(1)"><h3>Улика №1: Журнал охраны и СКУД <span class="tag" id="t1">Открыть</span></h3><div id="c1" style="display:none"><p>• <b>20:55</b> — Вход через главный холл: Артур Белов.</p><p>• <b>21:48</b> — Выход через главный холл: Артур Белов.</p><p>• <b>22:40</b> — Доставка ужина из ресторана (курьер передал пакет у двери, внутрь не заходил).</p><p><i>Примечание:</i> В доме есть чёрная лестница с паркинга. Датчик движения на 14-м этаже сработал в <b>22:51</b> и <b>23:04</b>.</p></div></div>
-<div class="card" onclick="clue(2)"><h3>Улика №2: Биография жертвы <span class="tag" id="t2">Открыть</span></h3><div id="c2" style="display:none"><p>Виктор Громов был фанатом антиутопий — на столе лежало коллекционное издание романа Оруэлла <b>«1984»</b>. Год выхода этой книги он использовал как базовый PIN-код для бытовых гаджетов.</p></div></div>
-<div class="card" onclick="clue(3)"><h3>Улика №3: Осмотр кухни <span class="tag" id="t3">Открыть</span></h3><div id="c3" style="display:none"><p>Ужин из ресторана остался нетронутым, выпит только сок. В мусорном ведре найден пустой блистер от сердечных таблеток Громова, но <b>одна капсула внутри была заменена на внешне идентичную</b>.</p></div></div>
-<div class="card" onclick="clue(4)"><h3>Улика №4: Логи роутера Wi-Fi <span class="tag" id="t4">Открыть</span></h3><div id="c4" style="display:none"><p>Домашний роутер зафиксировал автоматические подключения устройств:</p><p>• 21:00 – 21:47: <i>iPhone 15 Pro (Artur_B)</i></p><p>• <b>22:52 – 23:03:</b> <i>iPhone 14 (Dr_Sokolov)</i> — телефон зацепился за Wi-Fi, когда владелец вошёл в квартиру!</p></div></div>
-<div class="card" onclick="clue(5)"><h3>Улика №5: Смартфон жертвы <span class="tag lk" id="t5">Нужен PIN</span></h3><div id="c5" style="display:none"><p>Телефон заблокирован. Перейдите в <b>«Терминал»</b> и введите 4-значный PIN-код, чтобы прочитать последнюю переписку.</p></div></div>
-<div class="card" onclick="clue(6)"><h3>Улика №6: Реестр «Корвитол-Х» <span class="tag lk" id="t6">Нужен код</span></h3><div id="c6" style="display:none"><p>Для проверки получателя партии в <b>«Терминале»</b> нужен 4-значный номер партии из переписки жертвы.</p></div></div>
-</div>
-
-<div id="s4" class="scr">
+  <div class="card" onclick="clue(1)">
+    <h3>Улика №1: Журнал охраны и СКУД <span class="tag" id="t1">Открыть</span></h3>
+    <div id="c1" style="display:none">
+      <p>• <b>20:55</b> — Вход через главный холл: Артур Белов.</p>
+      <p>• <b>21:48</b> — Выход через главный холл: Артур Белов.</p>
+      <p>• <b>22:40</b> — Доставка ужина из ресторана (курьер передал пакет у двери, внутрь не заходил).</p>
+      <p><i>Примечание:</i> В доме есть чёрная лестница с паркинга. Датчик движения на 14-м этаже сработал в <b>22:51</b> и <b>23:04</b>.</p>
+    </div>
+  </div>
+  <div class="card" onclick="clue(2)">
+    <h3>Улика №2: Биография жертвы <span class="tag" id="t2">Открыть</span></h3>
+    <div id="c2" style="display:none">
+      <p>Виктор Громов был фанатом антиутопий — на столе лежало коллекционное издание романа Оруэлла <b>«1984»</b>. Год выхода этой книги он использовал как базовый PIN-код для бытовых гаджетов.</p>
+    </div>
+  </div>
+  <div class="card" onclick="clue(3)">
+    <h3>Улика №3: Осмотр кухни <span class="tag" id="t3">Открыть</span></h3>
+    <div id="c3" style="display:none">
+      <p>Ужин из ресторана остался нетронутым, выпит только сок. В мусорном ведре найден пустой блистер от сердечных таблеток Громова, но <b>одна капсула внутри была заменена на внешне идентичную</b>.</p>
+    </div>
+  </div>
+  <div class="card" onclick="clue(4)">
+    <h3>Улика №4: Логи роутера Wi-Fi <span class="tag" id="t4">Открыть</span></h3>
