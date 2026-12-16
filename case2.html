@@ -1,434 +1,93 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Тёмный Архив — Дело №02</title>
-  <script src="https://telegram.org"></script>
-  <style>
-    :root {
-      --bg: #0a0c10;
-      --card: #151820;
-      --card-active: #1d222d;
-      --accent: #e53935;
-      --gold: #ffb300;
-      --green: #2e7d32;
-      --green-bright: #4caf50;
-      --text: #e6e8ed;
-      --muted: #8b909e;
-      --border: #262b36;
-    }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: var(--bg); color: var(--text); margin: 0; padding: 14px; padding-bottom: 50px; }
-    .header { text-align: center; border-bottom: 1px solid var(--border); padding-bottom: 14px; margin-bottom: 16px; }
-    .top-badges { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
-    .badge { background: var(--accent); color: #fff; font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; letter-spacing: 0.8px; }
-    .status-pill { background: #1c202a; border: 1px solid var(--gold); color: var(--gold); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 6px; }
-    .status-pill.ready { border-color: var(--green-bright); color: var(--green-bright); }
-    .status-pill.danger { border-color: var(--accent); color: var(--accent); }
-    h1 { font-size: 21px; margin: 4px 0; color: #fff; }
-    .subtitle { font-size: 13px; color: var(--muted); }
-    .evidence-tracker { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .ev-slot { background: #12151c; border: 1px solid var(--border); border-radius: 10px; padding: 10px 6px; text-align: center; font-size: 11px; font-weight: 700; color: var(--muted); }
-    .ev-slot.unlocked { background: rgba(46, 125, 50, 0.18); border-color: var(--green-bright); color: #fff; }
-    .ev-icon { font-size: 18px; display: block; margin-bottom: 4px; }
-    .nav-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
-    .big-nav-btn { width: 100%; background: var(--card); border: 1px solid var(--border); color: #fff; padding: 16px; border-radius: 12px; font-size: 16px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; cursor: pointer; text-align: left; }
-    .big-nav-btn:active { background: var(--card-active); }
-    .big-nav-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .big-nav-btn.locked-verdict { opacity: 0.65; border-style: dashed; }
-    .big-nav-btn.unlocked-verdict { border-color: var(--green-bright); box-shadow: 0 0 12px rgba(76, 175, 80, 0.25); }
-    .btn-sub { font-size: 12px; font-weight: 500; color: var(--muted); display: block; margin-top: 3px; }
-    .big-nav-btn.active .btn-sub { color: rgba(255,255,255,0.9); }
-    .section { display: none; }
-    .section.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 12px; }
-    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold); }
-    .card p { margin: 0 0 8px; font-size: 14px; line-height: 1.5; color: #d8dce6; }
-    .card p:last-child { margin-bottom: 0; }
-    .card ul { margin: 6px 0 0; padding-left: 18px; font-size: 14px; line-height: 1.5; color: #d8dce6; }
-    .card li { margin-bottom: 6px; }
-    .receipt { background: #0d0f14; border: 1px dashed #454b5c; padding: 14px; border-radius: 8px; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.45; color: #c5cad6; margin-top: 8px; }
-    table.data-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    table.data-table th, table.data-table td { border: 1px solid #2d3342; padding: 8px; text-align: left; }
-    table.data-table th { background: #1d222d; color: var(--gold); }
-    .pin-screen { background: #07080b; border: 1px solid #2a2f3d; border-radius: 10px; padding: 14px; font-size: 26px; font-weight: 800; letter-spacing: 10px; color: var(--gold); text-align: center; margin: 12px 0; }
-    .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-    .key-btn { background: #1f2430; border: 1px solid #323847; color: #fff; font-size: 20px; font-weight: 700; padding: 16px 0; border-radius: 10px; cursor: pointer; }
-    .key-btn:active { background: #2e3545; }
-    .key-btn.action { font-size: 14px; color: var(--gold); }
-    .key-btn.enter { background: var(--green); border-color: var(--green); font-size: 14px; }
-    .text-input, .select-input { width: 100%; background: #0b0d12; border: 1px solid #383f52; color: #fff; padding: 15px; border-radius: 10px; font-size: 16px; font-weight: 600; margin: 10px 0; }
-    .action-submit-btn { width: 100%; background: var(--gold); color: #000; border: none; padding: 16px; border-radius: 10px; font-size: 16px; font-weight: 800; cursor: pointer; margin-top: 6px; }
-    .action-submit-btn:active { opacity: 0.9; }
-    .suspect-btn { width: 100%; background: #1c2029; border: 1px solid #353b4b; color: #fff; padding: 18px 16px; border-radius: 12px; margin-bottom: 12px; text-align: left; font-size: 16px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-    .suspect-btn:active { background: #282e3b; }
-    .suspect-btn:disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
-    .suspect-role { font-size: 12px; font-weight: 400; color: var(--muted); display: block; margin-top: 3px; }
-    .result-box { display: none; padding: 16px; border-radius: 12px; margin-top: 14px; font-size: 14px; line-height: 1.55; }
-    .win { background: rgba(46, 125, 50, 0.22); border: 1px solid #4caf50; }
-    .warn { background: rgba(255, 179, 0, 0.16); border: 1px solid var(--gold); }
-    .lose { background: rgba(211, 47, 47, 0.22); border: 1px solid #ef5350; }
-    .full-cta { display: block; width: 100%; background: var(--gold); color: #000; border: none; text-align: center; font-weight: 800; padding: 16px; border-radius: 12px; text-decoration: none; margin-top: 14px; font-size: 16px; cursor: pointer; }
-    .full-cta.red { background: var(--accent); color: #fff; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Тёмный Архив — Дело №02</title>
+<script src="https://telegram.org"></script>
+<style>
+:root{--bg:#0a0c10;--card:#151820;--card-active:#1d222d;--accent:#e53935;--gold:#ffb300;--green:#2e7d32;--green-bright:#4caf50;--text:#e6e8ed;--muted:#8b909e;--border:#262b36}
+*{box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background-color:var(--bg);color:var(--text);margin:0;padding:14px;padding-bottom:50px}
+.header{text-align:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:16px}
+.top-badges{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.badge{background:var(--accent);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px;text-transform:uppercase;letter-spacing:.8px}
+.status-pill{background:#1c202a;border:1px solid var(--gold);color:var(--gold);font-size:11px;font-weight:800;padding:4px 10px;border-radius:6px}
+.status-pill.ready{border-color:var(--green-bright);color:var(--green-bright)}
+.status-pill.danger{border-color:var(--accent);color:var(--accent)}
+h1{font-size:21px;margin:4px 0;color:#fff}
+.subtitle{font-size:13px;color:var(--muted)}
+.evidence-tracker{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.ev-slot{background:#12151c;border:1px solid var(--border);border-radius:10px;padding:10px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--muted)}
+.ev-slot.unlocked{background:rgba(46,125,50,.18);border-color:var(--green-bright);color:#fff}
+.ev-icon{font-size:18px;display:block;margin-bottom:4px}
+.nav-grid{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.big-nav-btn{width:100%;background:var(--card);border:1px solid var(--border);color:#fff;padding:16px;border-radius:12px;font-size:16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;cursor:pointer;text-align:left}
+.big-nav-btn:active{background:var(--card-active)}
+.big-nav-btn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.big-nav-btn.locked-verdict{opacity:.65;border-style:dashed}
+.big-nav-btn.unlocked-verdict{border-color:var(--green-bright);box-shadow:0 0 12px rgba(76,175,80,.25)}
+.btn-sub{font-size:12px;font-weight:500;color:var(--muted);display:block;margin-top:3px}
+.big-nav-btn.active .btn-sub{color:rgba(255,255,255,.9)}
+.section{display:none}
+.section.active{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.card h3{margin:0 0 8px;font-size:16px;color:var(--gold)}
+.card p{margin:0 0 8px;font-size:14px;line-height:1.5;color:#d8dce6}
+.card p:last-child{margin-bottom:0}
+.card ul{margin:6px 0 0;padding-left:18px;font-size:14px;line-height:1.5;color:#d8dce6}
+.card li{margin-bottom:6px}
+.receipt{background:#0d0f14;border:1px dashed #454b5c;padding:14px;border-radius:8px;font-family:'Courier New',Courier,monospace;font-size:13px;line-height:1.45;color:#c5cad6;margin-top:8px}
+table.data-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
+table.data-table th,table.data-table td{border:1px solid #2d3342;padding:8px;text-align:left}
+table.data-table th{background:#1d222d;color:var(--gold)}
+.pin-screen{background:#07080b;border:1px solid #2a2f3d;border-radius:10px;padding:14px;font-size:26px;font-weight:800;letter-spacing:10px;color:var(--gold);text-align:center;margin:12px 0}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.key-btn{background:#1f2430;border:1px solid #323847;color:#fff;font-size:20px;font-weight:700;padding:16px 0;border-radius:10px;cursor:pointer}
+.key-btn:active{background:#2e3545}
+.key-btn.action{font-size:14px;color:var(--gold)}
+.key-btn.enter{background:var(--green);border-color:var(--green);font-size:14px}
+.text-input,.select-input{width:100%;background:#0b0d12;border:1px solid #383f52;color:#fff;padding:15px;border-radius:10px;font-size:16px;font-weight:600;margin:10px 0}
+.action-submit-btn{width:100%;background:var(--gold);color:#000;border:none;padding:16px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer;margin-top:6px}
+.suspect-btn{width:100%;background:#1c2029;border:1px solid #353b4b;color:#fff;padding:18px 16px;border-radius:12px;margin-bottom:12px;text-align:left;font-size:16px;font-weight:700;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.suspect-btn:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.suspect-role{font-size:12px;font-weight:400;color:var(--muted);display:block;margin-top:3px}
+.result-box{display:none;padding:16px;border-radius:12px;margin-top:14px;font-size:14px;line-height:1.55}
+.win{background:rgba(46,125,50,.22);border:1px solid #4caf50}
+.warn{background:rgba(255,179,0,.16);border:1px solid var(--gold)}
+.lose{background:rgba(211,47,47,.22);border:1px solid #ef5350}
+.full-cta{display:block;width:100%;background:var(--gold);color:#000;border:none;text-align:center;font-weight:800;padding:16px;border-radius:12px;text-decoration:none;margin-top:14px;font-size:16px;cursor:pointer}
+.full-cta.red{background:var(--accent);color:#fff}
+</style>
 </head>
 <body>
-  <div class="header">
-    <div class="top-badges">
-      <span class="badge">Секретный архив • Дело №02</span>
-      <span id="evidence-count-badge" class="status-pill">Улики: 0 / 3</span>
-      <span id="verdict-lives-badge" class="status-pill">Попытки финала: 2 / 2</span>
-    </div>
-    <h1>Операция «Чёрный Фарватер»</h1>
-    <div class="subtitle">Соберите 3 шифр-улики, чтобы открыть доступ к аресту</div>
-  </div>
-  <div class="evidence-tracker">
-    <div class="ev-slot" id="slot-1"><span class="ev-icon" id="icon-1">🔒</span>1. Смартфон</div>
-    <div class="ev-slot" id="slot-2"><span class="ev-icon" id="icon-2">🔒</span>2. Архив GPS</div>
-    <div class="ev-slot" id="slot-3"><span class="ev-icon" id="icon-3">🔒</span>3. Экспертиза</div>
-  </div>
-  <div class="nav-grid">
-    <button class="big-nav-btn active" id="nav-story" onclick="openSection('story', this)">
-      <div>📁 1. Сводка и протоколы допросов<span class="btn-sub">Обстоятельства убийства у реки и показания 5 лиц</span></div>
-      <span>➔</span>
-    </button>
-    <button class="big-nav-btn" id="nav-clues" onclick="openSection('clues', this)">
-      <div>🧾 2. Вещдоки, чеки и реестр судов<span class="btn-sub">Исходные данные для решения всех 3 загадок</span></div>
-      <span>➔</span>
-    </button>
-    <button class="big-nav-btn" id="nav-puzzles" onclick="openSection('puzzles', this)">
-      <div>🔐 3. Криминалистический терминал (3 улики)<span class="btn-sub" id="puzzles-sub">Взлом телефона, GPS-архива и баллистика</span></div>
-      <span>➔</span>
-    </button>
-    <button class="big-nav-btn locked-verdict" id="nav-verdict" onclick="openSection('verdict', this)">
-      <div>⚖️ 4. Ордер на арест (Финал)<span class="btn-sub" id="verdict-sub">🔒 Заблокировано — сначала добудьте 3 улики!</span></div>
-      <span id="verdict-lock-icon">🔒</span>
-    </button>
-  </div>
-  <div id="story" class="section active">
-    <div class="card">
-      <h3>Обстоятельства дела у реки</h3>
-      <p>В 01:10 на заброшенном пирсе №4 в устье реки найдено тело ревизора <b>Артёма Соколова</b>, приехавшего расследовать контрабанду топлива. Смерть наступила от удара разводным ключом между <b>22:45 и 23:30</b>.</p>
-      <p><b>Правило системы:</b> Вы не можете вынести вердикт наугад. Сначала разблокируйте <b>все 3 ключевые улики</b> в разделе №3. На каждый взлом и на финальный арест даётся по <b>2 попытки</b>.</p>
-    </div>
-    <div class="card">
-      <h3>Подозреваемый №1: Виктор (Начальник охраны)</h3>
-      <p>«В 23:00 я обходил берег. Возле пирса №4 горел аварийный прожектор, но там было пусто. В 23:15 я вернулся в караулку и смотрел прямой эфир футбольного матча».</p>
-    </div>
-    <div class="card">
-      <h3>Подозреваемый №2: Марина (Старший диспетчер)</h3>
-      <p>«В 22:20 я зашла в прибрежный магазин, купила кофе, а в 22:40 уже была дома в 4 км от порта. На реку в такой ливень я не ходила».</p>
-    </div>
-    <div class="card">
-      <h3>Подозреваемый №3: Павел (Капитан буксира)</h3>
-      <p>«Мой буксир стоял у причала №2. В 22:50 я видел, как от пирса №4 на огромной скорости отошёл неизвестный чёрный катер и ушёл вверх по течению прямо к плотине».</p>
-    </div>
-    <div class="card">
-      <h3>Подозреваемый №4: Илья (Смотритель шлюзов плотины)</h3>
-      <p>«Я сидел на пульте плотины в 3 км выше по течению. В 22:40 я открыл аварийный сброс воды. Снизу ко мне никто не подплывал — шлюзы были заперты».</p>
-    </div>
-    <div class="card">
-      <h3>Подозреваемый №5: Оксана (Владелица магазина)</h3>
-      <p>«В 22:35 ко мне заходил ревизор Артём, купил фонарь и батарейки. После него в 22:42 заходил капитан Павел за сигаретами. В 23:00 я закрыла кассу и ушла».</p>
-    </div>
-  </div>
-
-  <div id="clues" class="section">
-    <div class="card">
-      <h3>Вещдок А: Кассовый чек жертвы</h3>
-      <p>На обороте чека Артём записал формулу пароля: <i>«PIN от телефона = номер кассы + последние 2 цифры номера чека»</i>.</p>
-      <div class="receipt">
-        ООО «РЕЧНОЙ БРИЗ» МАГАЗИН №1<br>
-        КАССА: 04 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; СМЕНА: 19<br>
-        ЧЕК №: 8847<br>
-        ДАТА: 15.12 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; ВРЕМЯ: 22:36<br>
-        --------------------------------<br>
-        1. Фонарь ручной LED .... 450.00<br>
-        2. Батарейки АА (4шт) ... 180.00<br>
-        ИТОГО: 630.00 РУБ.
-      </div>
-    </div>
-    <div class="card">
-      <h3>Вещдок Б: Гидрология и реестр судов порта</h3>
-      <p>При открытии сброса плотины (в 22:40) волна доходит до пирса №4 за <b>10 минут</b> (в 22:50), отключает аварийные прожекторы и создаёт встречное течение скоростью <b>18 км/ч</b>. Пройти против такого потока способно только судно мощностью <b>свыше 1000 л.с.</b></p>
-      <table class="data-table">
-        <tr><th>Название судна</th><th>Тип</th><th>Мощность</th><th>Приписка</th></tr>
-        <tr><td>Стрела</td><td>Катер</td><td>250 л.с.</td><td>Пирс №1</td></tr>
-        <tr><td>Тайфун</td><td>Буксир</td><td>1200 л.с.</td><td>Причал №2</td></tr>
-        <tr><td>Бриз</td><td>Баржа</td><td>600 л.с.</td><td>Причал №3</td></tr>
-      </table>
-    </div>
-    <div class="card">
-      <h3>Вещдок В: Отчёт криминалистов с пирса №4</h3>
-      <ul>
-        <li>Разбитые наручные часы жертвы остановились от удара ровно в <b>22:52</b>.</li>
-        <li>На досках пирса найдены пятна судового дизельного масла марки <b>М-10Г2</b>.</li>
-        <li>Биллинг сотовой вышки зафиксировал телефон <b>Марины</b> у пирса №4 в 22:55, а футбольный матч по ТВ закончился в 22:45.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div id="puzzles" class="section">
-    <div class="card" id="puzzle-card-1">
-      <h3>🔒 Улика №1: Смартфон жертвы</h3>
-      <p>Вычислите 4-значный PIN-код по кассовому чеку (Вещдок А). Попыток: <b id="p1-lives">2 из 2</b>.</p>
-      <div id="p1-ui">
-        <div class="pin-screen" id="pin-display">----</div>
-        <div class="keypad">
-          <button class="key-btn" onclick="pressKey('1')">1</button>
-          <button class="key-btn" onclick="pressKey('2')">2</button>
-          <button class="key-btn" onclick="pressKey('3')">3</button>
-          <button class="key-btn" onclick="pressKey('4')">4</button>
-          <button class="key-btn" onclick="pressKey('5')">5</button>
-          <button class="key-btn" onclick="pressKey('6')">6</button>
-          <button class="key-btn" onclick="pressKey('7')">7</button>
-          <button class="key-btn" onclick="pressKey('8')">8</button>
-          <button class="key-btn" onclick="pressKey('9')">9</button>
-          <button class="key-btn action" onclick="clearPin()">СБРОС</button>
-          <button class="key-btn" onclick="pressKey('0')">0</button>
-          <button class="key-btn enter" onclick="submitPin()">ВВОД</button>
-        </div>
-      </div>
-      <div id="p1-solved" class="result-box win" style="margin-top:0;">
-        <b>✅ УЛИКА №1 ПОЛУЧЕНА (Переписка в смартфоне):</b><br>
-        Последнее сообщение Артёму в 22:18: <i>«Жду тебя в 22:50 на пирсе №4. Я уже прогреваю дизель на втором причале, передам флешку и уйду по воде»</i>.
-      </div>
-    </div>
-
-    <div class="card" id="puzzle-card-2">
-      <h3>🔒 Улика №2: Спутниковый трекер фарватера</h3>
-      <p>Введите название единственного судна из реестра (Вещдок Б), которое могло преодолеть встречное течение 18 км/ч. Попыток: <b id="p2-lives">2 из 2</b>.</p>
-      <div id="p2-ui">
-        <input type="text" id="ship-input" class="text-input" placeholder="Например: Стрела">
-        <button class="action-submit-btn" onclick="submitShip()">ПРОБИТЬ ПО БАЗЕ GPS</button>
-      </div>
-      <div id="p2-solved" class="result-box win" style="margin-top:0;">
-        <b>✅ УЛИКА №2 ПОЛУЧЕНА (Лог GPS-маяка):</b><br>
-        В 22:48 судно <b>«Тайфун»</b> (причал №2) отошло от берега на 4 минуты к пирсу №4, заглушило двигатель в 22:50 и вернулось обратно в 22:55. Никаких катеров в реке не было.
-      </div>
-    </div>
-
-    <div class="card" id="puzzle-card-3">
-      <h3>🔒 Улика №3: Протокол лабораторной сверки</h3>
-      <p>Выберите 3 точных параметра с места преступления (Вещдок В). Попыток: <b id="p3-lives">2 из 2</b>.</p>
-      <div id="p3-ui">
-        <label style="font-size:12px; color:var(--muted);">1. Точное время нападения (по часам):</label>
-        <select id="q3-time" class="select-input">
-          <option value="">-- Выберите время --</option>
-          <option value="22:36">22:36</option>
-          <option value="22:45">22:45</option>
-          <option value="22:52">22:52</option>
-          <option value="23:15">23:15</option>
-        </select>
-        <label style="font-size:12px; color:var(--muted);">2. Вещество, найденное на досках пирса:</label>
-        <select id="q3-oil" class="select-input">
-          <option value="">-- Выберите вещество --</option>
-          <option value="керосин">Авиационный керосин</option>
-          <option value="М-10Г2">Судовое дизельное масло М-10Г2</option>
-          <option value="краска">Белая корабельная краска</option>
-        </select>
-        <label style="font-size:12px; color:var(--muted);">3. Кто соврал про прямой эфир футбола в 23:15?</label>
-        <select id="q3-liar" class="select-input">
-          <option value="">-- Выберите свидетеля --</option>
-          <option value="Илья">Илья (Смотритель шлюзов)</option>
-          <option value="Виктор">Виктор (Начальник охраны)</option>
-          <option value="Оксана">Оксана (Владелица магазина)</option>
-        </select>
-        <button class="action-submit-btn" onclick="submitLab()">ПОДТВЕРДИТЬ ЭКСПЕРТИЗУ</button>
-      </div>
-      <div id="p3-solved" class="result-box win" style="margin-top:0;">
-        <b>✅ УЛИКА №3 ПОЛУЧЕНА (Заключение эксперта):</b><br>
-        Масло М-10Г2 используется только в судовых дизелях. Все 3 улики собраны — теперь раздел <b>«Ордер на арест»</b> открыт!
-      </div>
-    </div>
-  </div>
-  <div id="verdict" class="section">
-    <div id="verdict-locked-screen" class="card" style="text-align:center; padding:26px 16px;">
-      <div style="font-size:40px; margin-bottom:10px;">🔒</div>
-      <h3>Доступ к аресту заблокирован</h3>
-      <p>Нельзя выносить обвинение наугад. Вы собрали <b id="locked-progress-text">0 из 3</b> обязательных улик.</p>
-      <p style="color:var(--muted); font-size:13px;">Перейдите в <b>Раздел №3 (Криминалистический терминал)</b> и расшифруйте все 3 доказательства.</p>
-      <button class="full-cta" onclick="openSection('puzzles', document.getElementById('nav-puzzles'))">Перейти к сбору улик ➔</button>
-    </div>
-
-    <div id="verdict-unlocked-screen" style="display:none;">
-      <div class="card">
-        <h3>⚖️ Выдача ордера на арест</h3>
-        <p>Все 3 улики приобщены к делу. Будьте предельно внимательны: двое свидетелей лгали по личным причинам, но убийца только один. У вас <b>2 попытки</b>.</p>
-      </div>
-      <button class="suspect-btn" onclick="checkVerdict('viktor', this)">
-        <div>🔦 Виктор<span class="suspect-role">Начальник охраны терминала</span></div>
-        <span>➔</span>
-      </button>
-      <button class="suspect-btn" onclick="checkVerdict('marina', this)">
-        <div>💻 Марина<span class="suspect-role">Старший диспетчер порта</span></div>
-        <span>➔</span>
-      </button>
-      <button class="suspect-btn" onclick="checkVerdict('pavel', this)">
-        <div>⚓ Павел<span class="suspect-role">Капитан буксира (Причал №2)</span></div>
-        <span>➔</span>
-      </button>
-      <button class="suspect-btn" onclick="checkVerdict('ilya', this)">
-        <div>⚙️ Илья<span class="suspect-role">Смотритель шлюзов плотины</span></div>
-        <span>➔</span>
-      </button>
-      <button class="suspect-btn" onclick="checkVerdict('oksana', this)">
-        <div>🏪 Оксана<span class="suspect-role">Владелица прибрежного магазина</span></div>
-        <span>➔</span>
-      </button>
-    </div>
-    <div id="verdict-result" class="result-box"></div>
-  </div>
-
-  <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
-
-    let cluesUnlocked = { 1: false, 2: false, 3: false };
-    let attempts = { p1: 2, p2: 2, p3: 2, verdict: 2 };
-    let currentPin = '';
-    let isGameOver = false;
-
-    function openSection(sectionId, btnEl) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('.big-nav-btn').forEach(b => b.classList.remove('active'));
-      document.getElementById(sectionId).classList.add('active');
-      btnEl.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function updateGlobalProgress() {
-      const count = (cluesUnlocked[1] ? 1 : 0) + (cluesUnlocked[2] ? 1 : 0) + (cluesUnlocked[3] ? 1 : 0);
-      const badge = document.getElementById('evidence-count-badge');
-      badge.innerText = 'Улики: ' + count + ' / 3';
-      document.getElementById('locked-progress-text').innerText = count + ' из 3';
-
-      for (let i = 1; i <= 3; i++) {
-        if (cluesUnlocked[i]) {
-          document.getElementById('slot-' + i).classList.add('unlocked');
-          document.getElementById('icon-' + i).innerText = '✅';
-        }
-      }
-
-      if (count === 3) {
-        badge.classList.add('ready');
-        const navVerdict = document.getElementById('nav-verdict');
-        navVerdict.classList.remove('locked-verdict');
-        navVerdict.classList.add('unlocked-verdict');
-        document.getElementById('verdict-sub').innerText = '🔓 Доступ открыт — выберите преступника!';
-        document.getElementById('verdict-sub').style.color = '#4caf50';
-        document.getElementById('verdict-lock-icon').innerText = '➔';
-        document.getElementById('verdict-locked-screen').style.display = 'none';
-        document.getElementById('verdict-unlocked-screen').style.display = 'block';
-      }
-    }
-
-    function pressKey(num) {
-      if (cluesUnlocked[1] || isGameOver) return;
-      if (currentPin.length < 4) {
-        currentPin += num;
-        document.getElementById('pin-display').innerText = currentPin.padEnd(4, '-');
-        if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light');
-      }
-    }
-
-    function clearPin() {
-      if (cluesUnlocked[1] || isGameOver) return;
-      currentPin = '';
-      document.getElementById('pin-display').innerText = '----';
-    }
-
-    function submitPin() {
-      if (cluesUnlocked[1] || isGameOver || currentPin.length !== 4) return;
-      if (currentPin === '0447') {
-        cluesUnlocked[1] = true;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        document.getElementById('p1-ui').style.display = 'none';
-        document.getElementById('p1-solved').style.display = 'block';
-        document.getElementById('puzzle-card-1').querySelector('h3').innerText = '✅ Улика №1: Смартфон взломан';
-        updateGlobalProgress();
-      } else {
-        attempts.p1--;
-        clearPin();
-        if (attempts.p1 > 0) {
-          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          document.getElementById('p1-lives').innerText = '1 из 2 (ОШИБКА! Проверьте чек)';
-          document.getElementById('p1-lives').style.color = '#e53935';
-        } else {
-          triggerHardFail('Вы дважды ввели неверный PIN-код! Смартфон заблокировался и стёр память. Улика уничтожена.');
-        }
-      }
-    }
-
-    function submitShip() {
-      if (cluesUnlocked[2] || isGameOver) return;
-      const val = document.getElementById('ship-input').value.trim().toLowerCase();
-      if (!val) return;
-      if (val === 'тайфун' || val === '«тайфун»' || val === '"тайфун"') {
-        cluesUnlocked[2] = true;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        document.getElementById('p2-ui').style.display = 'none';
-        document.getElementById('p2-solved').style.display = 'block';
-        document.getElementById('puzzle-card-2').querySelector('h3').innerText = '✅ Улика №2: Лог GPS расшифрован';
-        updateGlobalProgress();
-      } else {
-        attempts.p2--;
-        document.getElementById('ship-input').value = '';
-        if (attempts.p2 > 0) {
-          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          document.getElementById('p2-lives').innerText = '1 из 2 (НЕВЕРНО! Смотрите мощность в Вещдоке Б)';
-          document.getElementById('p2-lives').style.color = '#e53935';
-        } else {
-          triggerHardFail('Вы дважды ввели неверное название судна! Доступ к спутниковому архиву порта заблокирован.');
-        }
-      }
-    }
-
-    function submitLab() {
-      if (cluesUnlocked[3] || isGameOver) return;
-      const t = document.getElementById('q3-time').value;
-      const o = document.getElementById('q3-oil').value;
-      const l = document.getElementById('q3-liar').value;
-      if (!t || !o || !l) {
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-        return;
-      }
-      if (t === '22:52' && o === 'М-10Г2' && l === 'Виктор') {
-        cluesUnlocked[3] = true;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        document.getElementById('p3-ui').style.display = 'none';
-        document.getElementById('p3-solved').style.display = 'block';
-        document.getElementById('puzzle-card-3').querySelector('h3').innerText = '✅ Улика №3: Экспертиза подтверждена';
-        updateGlobalProgress();
-      } else {
-        attempts.p3--;
-        if (attempts.p3 > 0) {
-          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          document.getElementById('p3-lives').innerText = '1 из 2 (ОШИБКА В ПРОТОКОЛЕ! Перепроверьте Вещдок В)';
-          document.getElementById('p3-lives').style.color = '#e53935';
-        } else {
-          triggerHardFail('Вы дважды допустили ошибку в криминалистическом протоколе! Прокурор отклонил дело из-за фальсификации фактов.');
-        }
-      }
-    }
-
-    function checkVerdict(person, btnEl) {
-      if (isGameOver) return;
-      const resBox = document.getElementById('verdict-result');
-      resBox.style.display = 'block';
-      if (person === 'pavel') {
-        isGameOver = true;
-        if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('success');
-        document.querySelectorAll('.suspect-btn').forEach(b => b.disabled = true);
-        resBox.className = 'result-box win';
-        resBox.innerHTML = '<b>✅ ДЕЛО №02 БЛЕСТЯЩЕ РАСКРЫТО!</b><br><br>Преступник — <b>Павел (Капитан буксира «Тайфун»)</b>.<br><br><b>Как сложились все 3 улики:</b><br>1. <b>Смартфон (PIN 0447):</b> Убийца назначил встречу в 22:50 и написал, что прогревает дизель на втором причале.<br>2. <b>GPS-трекер:</b> Только буксир «Тайфун» (1200 л.с.) мог пройти против сброса воды и подойти к пирсу №4 ровно в 22:50.<br>3. <b>Экспертиза:</b> Время смерти 22:52 и следы судового масла М-10Г2 окончательно изобличили капитана, который пытался свалить вину на выдуманный «чёрный катер».<br><br><i>(Охранник Виктор соврал про футбол, так как спал на посту, а диспетчер Марина была у пирса в 22:55 уже после убийства, пытаясь скрыть свои финансовые махинации).</i><a href="https://t.me" class="full-cta">Вернуться в «Тёмный Архив»</a>';
-      } else {
-        attempts.verdict--;
-        const badge = document.getElementById('verdict-lives-badge');
-        badge.innerText = 'Попытки финала: ' + attempts.verdict + ' / 2';
-        badge.classList.add('danger');
-        btnEl.disabled = true;
-        if (attempts.verdict > 0) {
-          if (tg.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          resBox.className = 'result-box warn';
+<div class="header">
+<div class="top-badges">
+<span class="badge">Секретный архив • Дело №02</span>
+<span id="evidence-count-badge" class="status-pill">Улики: 0 / 3</span>
+<span id="verdict-lives-badge" class="status-pill">Попытки финала: 2 / 2</span>
+</div>
+<h1>Операция «Чёрный Фарватер»</h1>
+<div class="subtitle">Соберите 3 шифр-улики, чтобы открыть доступ к аресту</div>
+</div>
+<div class="evidence-tracker">
+<div class="ev-slot" id="slot-1"><span class="ev-icon" id="icon-1">🔒</span>1. Смартфон</div>
+<div class="ev-slot" id="slot-2"><span class="ev-icon" id="icon-2">🔒</span>2. Архив GPS</div>
+<div class="ev-slot" id="slot-3"><span class="ev-icon" id="icon-3">🔒</span>3. Экспертиза</div>
+</div>
+<div class="nav-grid">
+<button class="big-nav-btn active" id="nav-story" onclick="openSection('story', this)"><div>📁 1. Сводка и протоколы допросов<span class="btn-sub">Обстоятельства убийства у реки и показания 5 лиц</span></div><span>➔</span></button>
+<button class="big-nav-btn" id="nav-clues" onclick="openSection('clues', this)"><div>🧾 2. Вещдоки, чеки и реестр судов<span class="btn-sub">Исходные данные для решения всех 3 загадок</span></div><span>➔</span></button>
+<button class="big-nav-btn" id="nav-puzzles" onclick="openSection('puzzles', this)"><div>🔐 3. Криминалистический терминал (3 улики)<span class="btn-sub" id="puzzles-sub">Взлом телефона, GPS-архива и баллистика</span></div><span>➔</span></button>
+<button class="big-nav-btn locked-verdict" id="nav-verdict" onclick="openSection('verdict', this)"><div>⚖️ 4. Ордер на арест (Финал)<span class="btn-sub" id="verdict-sub">🔒 Заблокировано — сначала добудьте 3 улики!</span></div><span id="verdict-lock-icon">🔒</span></button>
+</div>
+<div id="story" class="section active">
+<div class="card"><h3>Обстоятельства дела у реки</h3><p>В 01:10 на заброшенном пирсе №4 в устье реки найдено тело ревизора <b>Артёма Соколова</b>, приехавшего расследовать контрабанду топлива. Смерть наступила от удара разводным ключом между <b>22:45 и 23:30</b>.</p><p><b>Правило системы:</b> Вы не можете вынести вердикт наугад. Сначала разблокируйте <b>все 3 ключевые улики</b> в разделе №3. На каждый взлом и на финальный арест даётся по <b>2 попытки</b>.</p></div>
+<div class="card"><h3>Подозреваемый №1: Виктор (Начальник охраны)</h3><p>«В 23:00 я обходил берег. Возле пирса №4 горел аварийный прожектор, но там было пусто. В 23:15 я вернулся в караулку и смотрел прямой эфир футбольного матча».</p></div>
+<div class="card"><h3>Подозреваемый №2: Марина (Старший диспетчер)</h3><p>«В 22:20 я зашла в прибрежный магазин, купила кофе, а в 22:40 уже была дома в 4 км от порта. На реку в такой ливень я не ходила».</p></div>
+<div class="card"><h3>Подозреваемый №3: Павел (Капитан буксира)</h3><p>«Мой буксир стоял у причала №2. В 22:50 я видел, как от пирса №4 на огромной скорости отошёл неизвестный чёрный катер и ушёл вверх по течению прямо к плотине».</p></div>
+<div class="card"><h3>Подозреваемый №4: Илья (Смотритель шлюзов плотины)</h3><p>«Я сидел на пульте плотины в 3 км выше по течению. В 22:40 я открыл аварийный сброс воды. Снизу ко мне никто не подплывал — шлюзы были заперты».</p></div>
+<div class="card"><h3>Подозреваемый №5: Оксана (Владелица магазина)</h3><p>«В 22:35 ко мне заходил ревизор Артём, купил фонарь и батарейки. После него в 22:42 заходил капитан Павел за сигаретами. В 23:00 я закрыла кассу и ушла».</p></div>
+</div>
+<div id="clues" class="section">
+<div class="card"><h3>Вещдок А: Кассовый чек жертвы</h3><p>На обороте чека Артём записал формулу пароля: <i>«PIN от телефона = номер кассы + последние 2 цифры номера чека»</i>.</p><div class="receipt">ООО «РЕЧНОЙ БРИЗ» МАГАЗИН №1<br>КАССА: 04 &nbsp;&nbsp;&nbsp;&nbsp; СМЕНА: 19<br>ЧЕК №: 8847<br>ДАТА: 15.12 &nbsp;&nbsp;&nbsp; ВРЕМЯ: 22:36<br>--------------------------<br>1. Фонарь LED .... 450.00<br>2. Батарейки ..... 180.00<br>ИТОГО: 630.00 РУБ.</div></div>
